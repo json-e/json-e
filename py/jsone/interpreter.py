@@ -1,5 +1,8 @@
+from . import builtins
 from .shared import InterpreterError, string
 import operator
+
+_typeof = builtins.build()["typeof"]
 
 
 def infixExpectationError(operator, expected):
@@ -112,7 +115,11 @@ class Interpreter:
 
         elif node.token.kind == ".":
             if not isinstance(left, dict):
-                raise InterpreterError("infix: {} expects {}".format(".", "objects"))
+                raise InterpreterError(
+                    "infix: .{} expects an object, got {}".format(
+                        right, _typeof(self.context, left)
+                    )
+                )
             try:
                 return left[right]
             except KeyError:

@@ -11,6 +11,26 @@ import (
 	"github.com/json-e/json-e/v4/internal/interpreter/parser"
 )
 
+func receiverType(v interface{}) string {
+	switch v.(type) {
+	case nil:
+		return "null"
+	case string:
+		return "string"
+	case float64:
+		return "number"
+	case bool:
+		return "boolean"
+	case []interface{}:
+		return "array"
+	default:
+		if IsWrappedFunction(v) {
+			return "function"
+		}
+		return "unknown"
+	}
+}
+
 type NewInterpreter struct {
 	context map[string]interface{}
 }
@@ -177,7 +197,7 @@ func (i NewInterpreter) Visit_BinOp(node parser.BinOp) (interface{}, error) {
 			}
 		}
 		return nil, InterpreterError{
-			Message: "infix: . expects objects",
+			Message: fmt.Sprintf("infix: .%s expects an object, got %s", key, receiverType(obj)),
 		}
 	case "in":
 		// A in B, where B is a string
