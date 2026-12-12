@@ -263,16 +263,25 @@ fn slice(context: &Context, v: &Node, a: Option<&Node>, b: Option<&Node>) -> Res
 }
 
 fn dot(context: &Context, v: &Node, p: &str) -> Result<Value> {
-    match evaluate(v, context)? {
+    let kind = match evaluate(v, context)? {
         Value::Object(ref o) => {
-            if let Some(v) = o.get(p) {
-                Ok(v.clone())
-            } else {
-                Err(interpreter_error!("object has no property {}", p))
-            }
+            return o
+                .get(p)
+                .cloned()
+                .ok_or_else(|| interpreter_error!("object has no property {}", p));
         }
-        _ => Err(interpreter_error!("dot operator expects an object")),
-    }
+        Value::Null | Value::DeletionMarker => "null",
+        Value::String(_) => "string",
+        Value::Number(_) => "number",
+        Value::Bool(_) => "boolean",
+        Value::Array(_) => "array",
+        Value::Function(_) => "function",
+    };
+    Err(interpreter_error!(
+        "infix: .{} expects an object, got {}",
+        p,
+        kind
+    ))
 }
 
 fn func(context: &Context, f: &Node, args: &[Node]) -> Result<Value> {
@@ -292,6 +301,15 @@ fn func(context: &Context, f: &Node, args: &[Node]) -> Result<Value> {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn test_dot_on_null() {
+        let node = Node::Dot(Box::new(Node::Null), "url");
+        assert_interpreter_error!(
+            evaluate(&node, &Context::new()),
+            "infix: .url expects an object, got null"
+        );
+    }
 
     #[test]
     fn test_literals() {
