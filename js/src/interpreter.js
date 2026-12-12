@@ -106,7 +106,8 @@ class Interpreter {
                     }
                     throw new InterpreterError(`object has no property "${right}"`);
                 }
-                throw expectationError('infix: .', 'objects');
+                const type = left === null ? 'null' : isArray(left) ? 'array' : typeof left;
+                throw new InterpreterError(`infix: .${right} expects an object, got ${type}`);
             }
             case ("in"): {
                 if (isObject(right)) {
