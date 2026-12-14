@@ -136,6 +136,21 @@ func main() {
 }
 ```
 
+To inspect an expression without evaluating it, `parser.ParseExpression` from
+`github.com/json-e/json-e/v4/parser` returns its syntax tree:
+
+```golang
+import "github.com/json-e/json-e/v4/parser"
+
+tree, err := parser.ParseExpression("a.b + 1")
+if err != nil {
+  return err
+}
+sum := tree.(parser.BinOp)        // the "+"
+access := sum.Left.(parser.BinOp) // the "." of a.b
+fmt.Println(access.Right.(parser.ASTNode).Token.Value) // b
+```
+
 ## Rust
 
 The Rust crate exposes a `render` function which takes the template and context as `serde_json` `Value` objects, and returns an object of the same type.
