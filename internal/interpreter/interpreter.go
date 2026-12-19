@@ -197,7 +197,7 @@ func (i NewInterpreter) Visit_BinOp(node parser.BinOp) (interface{}, error) {
 			}
 		}
 		return nil, InterpreterError{
-			Message: fmt.Sprintf("infix: .%s expects an object, got %s", key, receiverType(obj)),
+			Message: fmt.Sprintf("infix: .%s expects an object on its left side, got %s", key, receiverType(obj)),
 		}
 	case "in":
 		// A in B, where B is a string
