@@ -116,7 +116,7 @@ class Interpreter:
         elif node.token.kind == ".":
             if not isinstance(left, dict):
                 raise InterpreterError(
-                    "infix: .{} expects an object, got {}".format(
+                    "infix: .{} expects an object on its left side, got {}".format(
                         right, _typeof(self.context, left)
                     )
                 )

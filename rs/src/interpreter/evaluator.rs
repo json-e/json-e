@@ -278,7 +278,7 @@ fn dot(context: &Context, v: &Node, p: &str) -> Result<Value> {
         Value::Function(_) => "function",
     };
     Err(interpreter_error!(
-        "infix: .{} expects an object, got {}",
+        "infix: .{} expects an object on its left side, got {}",
         p,
         kind
     ))
@@ -307,7 +307,7 @@ mod test {
         let node = Node::Dot(Box::new(Node::Null), "url");
         assert_interpreter_error!(
             evaluate(&node, &Context::new()),
-            "infix: .url expects an object, got null"
+            "infix: .url expects an object on its left side, got null"
         );
     }
 
