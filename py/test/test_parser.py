@@ -186,7 +186,10 @@ def test_parser_fail_unexpected_eoi_binop():
 
 
 def test_parser_fail_unexpected_rparen():
-    fail_parsing(")", "Found ), expected (, number")
+    fail_parsing(
+        ")",
+        "Found: ) token, expected one of: !, (, +, -, [, false, identifier, null, number, string, true, {",
+    )
 
 
 def test_parser_fail_unnested_parens():

@@ -121,9 +121,8 @@ class Interpreter:
     def visit_List(self, node):
         list = []
 
-        if node.list[0] is not None:
-            for item in node.list:
-                list.append(self.visit(item))
+        for item in node.list:
+            list.append(self.visit(item))
 
         return list
 
