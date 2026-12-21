@@ -140,6 +140,8 @@ class Parser(object):
             node = self.parse_list()
         elif token.kind == "{":
             node = self.parse_object()
+        else:
+            raise SyntaxError.unexpected(token, expectedTokens)
 
         return node
 
@@ -171,7 +173,7 @@ class Parser(object):
         token = self.current_token
         self.take_token("[")
 
-        if self.current_token != "]":
+        if not (self.current_token and self.current_token.kind == "]"):
             node = self.parse()
             arr.append(node)
 

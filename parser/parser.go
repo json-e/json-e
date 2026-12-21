@@ -7,9 +7,7 @@
 // quotes. Property access a.b is a BinOp with Token.Kind "." whose Right is an ASTNode
 // holding the identifier b.
 //
-// Two quirks of the tree: a "**" BinOp holds the exponent in Left and the base in Right,
-// and some malformed expressions, such as "(a + )", parse without an error and leave a nil
-// child where the missing operand would be.
+// One quirk of the tree: a "**" BinOp holds the exponent in Left and the base in Right.
 package parser
 
 import "github.com/json-e/json-e/v4/internal/interpreter/parser"

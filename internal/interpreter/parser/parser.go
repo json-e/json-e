@@ -219,6 +219,14 @@ func (p *Parser) parseUnit() (node IASTNode, err error) {
 		if err != nil {
 			return nil, err
 		}
+	} else {
+		return nil, SyntaxError{
+			Message:  fmt.Sprintf("Found '%s'", token.Kind),
+			Source:   p.source,
+			Start:    token.Start,
+			End:      token.End,
+			Expected: p.expectedTokens,
+		}
 	}
 	return
 }

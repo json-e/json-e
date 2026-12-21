@@ -1,0 +1,1 @@
+Malformed expressions with a missing operand, such as `* 1`, `.x`, `(a + )` or `f(a,)`, now raise a SyntaxError in the Go, Python and JavaScript implementations instead of a panic or an unrelated error.

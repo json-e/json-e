@@ -111,6 +111,8 @@ class Parser {
             node = this.parseList();
         } else if (token.kind == "{") {
             node = this.parseObject();
+        } else {
+            throw syntaxRuleError(token, this.expectedTokens);
         }
         return node
     }
