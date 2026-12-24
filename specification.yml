@@ -582,6 +582,11 @@ context:  {}
 template: {$fromNow: '1 hour'}
 result:   '2017-01-19T17:27:20.974Z'
 ---
+title:    $fromNow 2 hr
+context:  {}
+template: {$fromNow: '2 hr'}
+result:   '2017-01-19T18:27:20.974Z'
+---
 title:    $fromNow 3h
 context:  {}
 template: {$fromNow: '3h'}
