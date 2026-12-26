@@ -96,7 +96,7 @@ class Interpreter:
             return left == right
         elif node.token.kind == "**":
             test_math_operands("**", left, right)
-            return right**left
+            return left**right
         elif node.token.value == "in":
             if isinstance(right, dict):
                 if not isinstance(left, string):

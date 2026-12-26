@@ -98,7 +98,7 @@ class Interpreter {
                 return isEqual(left, right);
             case ("**"):
                 testMathOperands("**", left, right);
-                return Math.pow(right, left);
+                return Math.pow(left, right);
             case ("."): {
                 if (isObject(left)) {
                     if (hasOwn(left, right)) {

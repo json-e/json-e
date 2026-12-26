@@ -6,8 +6,6 @@
 // null) is an ASTNode whose Token.Kind names the literal; a string's Token.Value keeps its
 // quotes. Property access a.b is a BinOp with Token.Kind "." whose Right is an ASTNode
 // holding the identifier b.
-//
-// One quirk of the tree: a "**" BinOp holds the exponent in Left and the base in Right.
 package parser
 
 import "github.com/json-e/json-e/v4/internal/interpreter/parser"
@@ -17,8 +15,7 @@ type (
 	Node = parser.IASTNode
 	// ASTNode is a literal, or the property name on the right of a "." BinOp.
 	ASTNode = parser.ASTNode
-	// BinOp is a binary operator, including property access with ".". For "**", Left is the
-	// exponent and Right the base.
+	// BinOp is a binary operator, including property access with ".".
 	BinOp = parser.BinOp
 	// UnaryOp is a unary operator: "!", "-" or "+".
 	UnaryOp = parser.UnaryOp

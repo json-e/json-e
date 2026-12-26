@@ -2982,6 +2982,11 @@ context: {a: 2, b: 3}
 template: {$eval: 'a ** b'}
 result: 8
 ---
+title: 'exponentiation evaluates its base first'
+context: {}
+template: {$eval: 'a ** b'}
+error: 'InterpreterError: unknown context value a'
+---
 title: 'exponentiation (2)'
 context: {a: 2, b: 3}
 template: {$eval: 'a ** b + 2'}

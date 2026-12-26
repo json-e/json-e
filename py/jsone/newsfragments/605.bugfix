@@ -1,0 +1,1 @@
+The Go, Python and JavaScript parsers hold the operands of `**` in source order, as the Rust parser does. When neither operand of `a ** b` is in the context, the error names `a` in every implementation. In the Go `parser` package, `BinOp.Left` is now the base and `BinOp.Right` the exponent.
