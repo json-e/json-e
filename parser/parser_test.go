@@ -25,14 +25,14 @@ func TestParseExpressionReturnsTheTree(t *testing.T) {
 	require.Equal(t, "b", access.Right.(parser.ASTNode).Token.Value)
 }
 
-func TestParseExpressionPutsThePowerExponentOnTheLeft(t *testing.T) {
+func TestParseExpressionPutsThePowerBaseOnTheLeft(t *testing.T) {
 	tree, err := parser.ParseExpression("base ** exp")
 	require.NoError(t, err)
 
 	power := tree.(parser.BinOp)
 	require.Equal(t, "**", power.Token.Kind)
-	require.Equal(t, "exp", power.Left.(parser.ContextValue).Token.Value)
-	require.Equal(t, "base", power.Right.(parser.ContextValue).Token.Value)
+	require.Equal(t, "base", power.Left.(parser.ContextValue).Token.Value)
+	require.Equal(t, "exp", power.Right.(parser.ContextValue).Token.Value)
 }
 
 func TestParseExpressionReturnsUnaryAccessListAndObjectNodes(t *testing.T) {

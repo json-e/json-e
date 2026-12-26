@@ -75,7 +75,7 @@ func (p *Parser) Parse(level int) (node IASTNode, err error) {
 			if err != nil {
 				return nil, err
 			}
-			binaryNode.NewNode(token, next, node)
+			binaryNode.NewNode(token, node, next)
 			node = binaryNode
 		}
 	} else {

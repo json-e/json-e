@@ -46,7 +46,7 @@ class Parser {
 
             for (; token != null && this.operations[level].indexOf(token.kind) !== -1; token = this.current_token) {
                 this.takeToken(token.kind);
-                node = new BinOp(token, this.parse(level), node);
+                node = new BinOp(token, node, this.parse(level));
             }
         } else {
             node = this.parse(level + 1);

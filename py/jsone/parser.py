@@ -82,7 +82,7 @@ class Parser(object):
 
             while token is not None and token.kind in self.operatorsByPriority[level]:
                 self.take_token(token.kind)
-                node = BinOp(token, self.parse(level), node)
+                node = BinOp(token, node, self.parse(level))
                 token = self.current_token
         else:
             node = self.parse(level + 1)

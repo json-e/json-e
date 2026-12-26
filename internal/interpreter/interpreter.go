@@ -517,7 +517,7 @@ func mathOp(left, right interface{}, tokenKind string) (interface{}, error) {
 			}
 			return l / r, nil
 		case "**":
-			return math.Pow(r, l), nil
+			return math.Pow(l, r), nil
 		default:
 			panic("unknown operator")
 		}
