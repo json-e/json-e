@@ -106,7 +106,7 @@ fn hours(input: &str) -> IResult<&str, Duration> {
         Ok(Duration::hours(input.0))
     }
     map_res(
-        tuple((int, alt((tag("hours"), tag("hour"), tag("h"))))),
+        tuple((int, alt((tag("hours"), tag("hour"), tag("hr"), tag("h"))))),
         to_duration,
     )(input)
 }
