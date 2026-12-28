@@ -1865,6 +1865,16 @@ template:
 context:  {}
 result:   ["aa", "ac", "ab", "ba", "dd"]
 ---
+title:    $sort of integers and floats
+template: {$sort: [2, 1.5, 1]}
+context:  {}
+result:   [1, 1.5, 2]
+---
+title:    $sort by integers and floats
+template: {$sort: [{a: 2}, {a: 1.5}, {a: 1}], 'by(x)': 'x.a'}
+context:  {}
+result:   [{a: 1}, {a: 1.5}, {a: 2}]
+---
 title:    $sort of very large integers
 template:
   $sort: [1111111111111111111111, 22222222222222222222, 3333333, 444]
@@ -5446,6 +5456,11 @@ context: {a: 1, b: 2}
 template: {$eval: 'b < a'}
 result: false
 ---
+title: 'less than (integer and float)'
+context: {a: 1, b: 1.5}
+template: {$eval: 'a < b'}
+result: true
+---
 title: 'greater than (1)'
 context: {a: 1, b: 2}
 template: {$eval: '2 > 1'}
@@ -5476,6 +5491,11 @@ context: {a: 1, b: 2}
 template: {$eval: 'a > b'}
 result: false
 ---
+title: 'greater than (integer and float)'
+context: {a: 1, b: 1.5}
+template: {$eval: 'a > b'}
+result: false
+---
 title: 'less than equal (1)'
 context: {a: 1, b: 2}
 template: {$eval: "a <= b"}
@@ -5496,6 +5516,11 @@ context: {a: 1, b: 1}
 template: {$eval: "b <= a"}
 result: true
 ---
+title: 'less than equal (float and integer)'
+context: {a: 1, b: 1.5}
+template: {$eval: 'b <= a'}
+result: false
+---
 title: 'greater than equal (1)'
 context: {a: 1, b: 2}
 template: {$eval: "b >= a"}
@@ -5514,6 +5539,11 @@ result: false
 title: 'greater than equal (4)'
 context: {a: 1, b: 1}
 template: {$eval: "a >= b"}
+result: true
+---
+title: 'greater than equal (float and integer)'
+context: {a: 1, b: 1.5}
+template: {$eval: 'b >= a'}
 result: true
 ---
 title: 'deep object equality'

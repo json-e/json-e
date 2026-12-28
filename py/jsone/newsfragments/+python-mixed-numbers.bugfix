@@ -1,0 +1,1 @@
+The Python implementation now compares and sorts integers and floats together, as the other implementations do, instead of raising an error.

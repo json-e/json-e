@@ -215,8 +215,8 @@ def test_math_operands(op, left, right):
 
 
 def test_comparison_operands(op, left, right):
-    if type(left) != type(right) or not (
-        isinstance(left, (int, float, string)) and not isinstance(left, bool)
+    if not (is_number(left) and is_number(right)) and not (
+        isinstance(left, string) and isinstance(right, string)
     ):
         raise infixExpectationError(op, "numbers/strings")
     return
