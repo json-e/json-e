@@ -6,7 +6,7 @@ from .shared import JSONTemplateError, TemplateError, DeleteMarker, string, to_s
 from . import shared
 from .six import viewitems
 from .parser import Parser, Tokenizer
-from .interpreter import Interpreter
+from .interpreter import Interpreter, is_number
 import functools
 from inspect import isfunction, isbuiltin
 
@@ -489,13 +489,10 @@ def sort(template, context):
         raise TemplateError("only one by(..) is allowed")
 
     # check types of the values to be sorted all match
-    try:
-        eltype = type(sort_keys[0])
-    except IndexError:
-        return []
-    if eltype in (list, dict, bool, type(None)):
-        raise TemplateError("$sorted values to be sorted must have the same type")
-    if not all(isinstance(e, eltype) for e in sort_keys):
+    if not (
+        all(is_number(e) for e in sort_keys)
+        or all(isinstance(e, string) for e in sort_keys)
+    ):
         raise TemplateError("$sorted values to be sorted must have the same type")
 
     # If not using `by(..)`, just sort the values.
