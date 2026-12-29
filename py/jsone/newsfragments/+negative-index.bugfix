@@ -1,0 +1,1 @@
+A negative index before the start of an array or string is now an error in JavaScript, Go and Rust (strings only), as it already was in Python

@@ -153,7 +153,7 @@ class Interpreter {
         const slice_or_index = (isInterval, value, left, right) => {
             if (left < 0) {
                 left = value.length + left
-                if (left < 0)
+                if (left < 0 && isInterval)
                     left = 0;
             }
             if (isInterval) {
@@ -174,7 +174,7 @@ class Interpreter {
             if (!isInteger(left)) {
                 throw new InterpreterError('should only use integers to access arrays or strings');
             }
-            if (left >= value.length) {
+            if (left < 0 || left >= value.length) {
                 throw new InterpreterError('index out of bounds');
             }
             return value[left]
