@@ -166,9 +166,6 @@ fn index(context: &Context, v: &Node, i: &Node) -> Result<Value> {
             ))?;
             if i < 0 {
                 i += s.chars().count() as i64;
-                if i < 0 {
-                    i = 0;
-                }
             }
             if let Some(c) = s.chars().nth(i as usize) {
                 Ok(Value::String(c.into()))

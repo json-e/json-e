@@ -340,7 +340,7 @@ func (i NewInterpreter) Visit_ValueAccess(node parser.ValueAccess) (interface{},
 		}
 		if start < 0 {
 			start = len(target) + start
-			if start < 0 {
+			if start < 0 && node.IsInterval {
 				start = 0
 			}
 		}
@@ -357,7 +357,7 @@ func (i NewInterpreter) Visit_ValueAccess(node parser.ValueAccess) (interface{},
 			start = end
 		}
 		if !node.IsInterval {
-			if start >= len(target) {
+			if start < 0 || start >= len(target) {
 				return nil, InterpreterError{
 					Message: "index out of bounds",
 				}
@@ -376,7 +376,7 @@ func (i NewInterpreter) Visit_ValueAccess(node parser.ValueAccess) (interface{},
 		}
 		if start < 0 {
 			start = runeLen + start
-			if start < 0 {
+			if start < 0 && node.IsInterval {
 				start = 0
 			}
 		}
@@ -396,7 +396,7 @@ func (i NewInterpreter) Visit_ValueAccess(node parser.ValueAccess) (interface{},
 			// The target contains only 1-byte offsets, so we can
 			// simply slice or index it.
 			if !node.IsInterval {
-				if start >= runeLen {
+				if start < 0 || start >= runeLen {
 					return nil, InterpreterError{
 						Message: "index out of bounds",
 					}
@@ -405,7 +405,7 @@ func (i NewInterpreter) Visit_ValueAccess(node parser.ValueAccess) (interface{},
 			}
 			return target[start:end], nil
 		}
-		if !node.IsInterval && start >= runeLen {
+		if !node.IsInterval && (start < 0 || start >= runeLen) {
 			return nil, InterpreterError{
 				Message: "index out of bounds",
 			}

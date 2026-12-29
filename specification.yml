@@ -4829,6 +4829,21 @@ context: {key: [1,2,3,4,5]}
 template: {$eval: 'key[999]'}
 error: 'InterpreterError: index out of bounds'
 ---
+title: 'too-large negative index'
+context: {key: [1,2,3,4,5]}
+template: {$eval: 'key[-6]'}
+error: 'InterpreterError: index out of bounds'
+---
+title: 'too-large negative index in a string'
+context: {key: abc}
+template: {$eval: 'key[-4]'}
+error: 'InterpreterError: index out of bounds'
+---
+title: 'too-large negative index in a non-ASCII string'
+context: {key: a☃c}
+template: {$eval: 'key[-4]'}
+error: 'InterpreterError: index out of bounds'
+---
 title: 'negative index'
 context: {key: [1,2,3,4,5]}
 template: {$eval: 'key[-1]'}
