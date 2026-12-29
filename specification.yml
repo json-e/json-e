@@ -136,6 +136,11 @@ title:    operator nested in an object
 context:  {}
 template: { key: {$reverse: [1,2,3]}}
 result:   {key: [3,2,1]}
+---
+title:    $reverse does not change a value from the context
+context:  {x: [1, 2, 3]}
+template: {a: {$reverse: {$eval: x}}, b: {$eval: x}}
+result:   {a: [3, 2, 1], b: [1, 2, 3]}
 ################################################################################
 ---
 section:  $if operator
@@ -1709,6 +1714,11 @@ title:    mergeDeep preserves a literal __proto__ key when merging nested object
 context:  {}
 template: {$mergeDeep: [{'__proto__': {x: 1}}, {'__proto__': {y: 2}}]}
 result:   {'__proto__': {x: 1, y: 2}}
+---
+title:    mergeDeep does not change a value from the context
+context:  {x: [{a: 1}, {b: 2}]}
+template: {a: {$mergeDeep: {$eval: x}}, b: {$eval: x}}
+result:   {a: {a: 1, b: 2}, b: [{a: 1}, {b: 2}]}
 ################################################################################
 ---
 section:  $sort
