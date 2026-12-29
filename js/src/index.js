@@ -381,7 +381,7 @@ operators.$mergeDeep = (template, context) => {
     return r;
   };
   // start with the first element of the list
-  return value.reduce(merge, value.shift());
+  return value.slice(1).reduce(merge, value[0]);
 };
 
 operators.$reverse = (template, context) => {
@@ -392,7 +392,7 @@ operators.$reverse = (template, context) => {
   if (!isArray(value)) {
     throw new TemplateError('$reverse value must evaluate to an array of objects');
   }
-  return value.reverse();
+  return value.slice().reverse();
 };
 
 operators.$sort = (template, context) => {
