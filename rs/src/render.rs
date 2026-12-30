@@ -91,63 +91,56 @@ fn _render(template: &Value, context: &Context) -> Result<Value> {
 
 /// Perform string interpolation on the given string.
 fn interpolate(mut source: &str, context: &Context) -> Result<String> {
-    // shortcut the common no-interpolation case
-    if source.find('$').is_none() {
-        return Ok(source.into());
-    }
+    let mut output = None;
+    let mut scan = 0;
 
-    let mut result = String::new();
-
-    while !source.is_empty() {
-        if let Some(offset) = source.find('$') {
-            // If this is an un-escaped `${`, interpolate..
-            if let Some(s) = source.get(offset..offset + 2) {
-                if s == "${" {
-                    result.push_str(source.get(..offset).unwrap());
-                    let expr = source.get(offset + 2..).unwrap();
-                    let (parsed, remainder) = interpreter::parse_partial(expr)?;
-                    if remainder.get(0..1) != Some("}") {
-                        // Hide '{' in this error message from the formatting machinery in bail macro
-                        let msg = "unterminated ${..} expression";
-                        bail!(msg);
-                    }
-                    let eval_result = interpreter::evaluate(&parsed, context)?;
-
-                    match eval_result {
-                        Value::Number(n) => write!(&mut result, "{}", n)?,
-                        Value::Bool(true) => result.push_str("true"),
-                        Value::Bool(false) => result.push_str("false"),
-                        // null interpolates to an empty string
-                        Value::Null => {}
-                        Value::String(s) => result.push_str(&s),
-                        _ => bail!("interpolation of '{}' produced an array or object", expr),
-                    }
-
-                    source = &remainder[1..];
-                    continue;
-                }
-            }
-
-            // If this is an escape (`$${`), un-escape it
-            if let Some(s) = source.get(offset..offset + 3) {
-                if s == "$${" {
-                    result.push_str(source.get(..offset + 1).unwrap());
-                    source = source.get(offset + 2..).unwrap();
-                    continue;
-                }
-            }
-
-            // otherwise, carry on..
-            result.push_str(source.get(..offset + 1).unwrap());
-            source = source.get(offset + 1..).unwrap();
-        } else {
-            // remainder of the string contains no interpolations..
-            result.push_str(source);
-            source = "";
+    // Keep literal dollars in the pending span until a marker needs rewriting.
+    while let Some(next) = source[scan..].find('$') {
+        let offset = scan + next;
+        let marker = &source[offset..];
+        let escaped = marker.starts_with("$${");
+        if !escaped && !marker.starts_with("${") {
+            scan = offset + 1;
+            continue;
         }
+
+        let result = output.get_or_insert_with(|| String::with_capacity(source.len()));
+        result.push_str(&source[..offset]);
+        scan = 0;
+        if escaped {
+            result.push_str("${");
+            source = &marker[3..];
+            continue;
+        }
+
+        let expr = &marker[2..];
+        let (parsed, remainder) = interpreter::parse_partial(expr)?;
+        if remainder.get(0..1) != Some("}") {
+            // Hide '{' in this error message from the formatting machinery in bail macro
+            let msg = "unterminated ${..} expression";
+            bail!(msg);
+        }
+        let eval_result = interpreter::evaluate(&parsed, context)?;
+
+        match eval_result {
+            Value::Number(n) => write!(result, "{}", n)?,
+            Value::Bool(true) => result.push_str("true"),
+            Value::Bool(false) => result.push_str("false"),
+            // null interpolates to an empty string
+            Value::Null => {}
+            Value::String(s) => result.push_str(&s),
+            _ => bail!("interpolation of '{}' produced an array or object", expr),
+        }
+
+        source = &remainder[1..];
     }
 
-    Ok(result)
+    if let Some(mut result) = output {
+        result.push_str(source);
+        Ok(result)
+    } else {
+        Ok(source.to_owned())
+    }
 }
 
 /// Evaluate the given expression and return the resulting Value
@@ -1041,9 +1034,27 @@ mod tests {
         }
 
         #[test]
+        fn literal_dollars() {
+            let context = Context::new();
+            for input in &["$", "price $10$", "$$$$", "☃$☃$$"] {
+                assert_eq!(interpolate(input, &context).unwrap(), *input);
+            }
+        }
+
+        #[test]
+        fn mixed_interpolations() {
+            let context = Context::new();
+            assert_eq!(
+                interpolate("€$5☃$$${missing}雪${13}☃$", &context).unwrap(),
+                "€$5☃$${missing}雪13☃$"
+            );
+        }
+
+        #[test]
         fn unterminated_interpolation() {
             let context = Context::new();
-            assert!(interpolate("a${13+14", &context).is_err());
+            let error = interpolate("a${13+14", &context).unwrap_err();
+            assert_eq!(error.to_string(), "unterminated ${..} expression");
         }
     }
 

@@ -1,0 +1,1 @@
+Improved Rust rendering performance for strings containing literal dollar signs and escaped interpolations.
