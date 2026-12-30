@@ -2001,6 +2001,11 @@ context: {key1: 1, key2: 2}
 template: {$eval: 'min(2, 1, 3, 4, 5)'}
 result: 1
 ---
+title: min and max of a single number
+context: {key1: 1}
+template: [{$eval: 'min(key1)'}, {$eval: 'max(2.5)'}]
+result: [1, 2.5]
+---
 title: min - TypeError
 context: {}
 template: {$eval: 'min("11")'}
