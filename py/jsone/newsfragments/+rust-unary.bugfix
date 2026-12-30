@@ -1,0 +1,1 @@
+The Rust implementation accepts repeated unary operators, such as `!!x`.
