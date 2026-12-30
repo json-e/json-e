@@ -2491,6 +2491,16 @@ context: {}
 template: {$eval: "split('left1right', 1)"}
 result: ['left', 'right']
 ---
+title: split keeps empty parts
+context: {}
+template: {$eval: "split(',a,,b,', ',')"}
+result: ['', 'a', '', 'b', '']
+---
+title: split empty string without delimiter
+context: {}
+template: {$eval: "split('', '')"}
+result: []
+---
 title: split error with object
 context: {}
 template: {$eval: "split({})"}
