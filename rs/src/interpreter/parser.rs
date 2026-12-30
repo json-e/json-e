@@ -179,7 +179,10 @@ fn unary_expr(input: &str) -> IResult<&str, Node<'_>> {
         Ok(Node::Un(input.0, Box::new(input.1)))
     }
     alt((
-        map_res(ws(tuple((alt((bang_op, tag("-"), tag("+"))), value))), node),
+        map_res(
+            ws(tuple((alt((bang_op, tag("-"), tag("+"))), unary_expr))),
+            node,
+        ),
         value,
     ))(input)
 }

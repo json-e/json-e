@@ -3022,6 +3022,11 @@ context: {a: 2}
 template: {$eval: '-a'}
 result: -2
 ---
+title: 'repeated unary operators'
+context: {a: 2}
+template: [{$eval: '--a'}, {$eval: '- -a'}, {$eval: '+-a'}, {$eval: '3 - --a'}, {$eval: '!!a'}, {$eval: '!-a'}]
+result: [2, 2, -2, 1, true, false]
+---
 title: 'unary plus'
 context: {a: 2}
 template: {$eval: '+a'}
