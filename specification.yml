@@ -687,6 +687,11 @@ context:  {}
 template: {$let: {now: '2019-01-01T01:00:00.123Z'}, in: {$fromNow: '3 mo'}}
 result:   '2019-04-01T01:00:00.123Z'
 ---
+title:    $fromNow with `now` in the context
+context:  {now: '2019-01-01T01:00:00.123Z'}
+template: [{$eval: now}, {$fromNow: '3 mo'}, {$eval: 'fromNow("3 mo")'}]
+result:   ['2019-01-01T01:00:00.123Z', '2019-04-01T01:00:00.123Z', '2019-04-01T01:00:00.123Z']
+---
 title:    $fromNow with reference
 context:  {when: '2019-01-01T01:00:00.123Z'}
 template: {$fromNow: '3 mo', from: {$eval: when}}

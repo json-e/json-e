@@ -1,0 +1,1 @@
+The Rust implementation uses the value of `now` in the context, if it has one.
