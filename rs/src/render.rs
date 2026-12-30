@@ -21,11 +21,12 @@ use std::fmt::Write;
 /// Render the given JSON-e template with the given context.
 pub fn render(template: &SerdeValue, context: &SerdeValue) -> Result<SerdeValue> {
     let template: Value = template.into();
-    let context = Context::from_serde_value(context, Some(&BUILTINS))?;
 
-    // set "now" in context to a single current time for the duration of the render
-    let mut context = context.child();
-    context.insert("now", Value::String(now()));
+    // set "now" to a single current time for the duration of the render, unless the
+    // given context has its own value for it
+    let mut builtins = BUILTINS.child();
+    builtins.insert("now", Value::String(now()));
+    let context = Context::from_serde_value(context, Some(&builtins))?;
 
     match _render(&template, &context) {
         // note that this will convert DeletionMarker into Null
