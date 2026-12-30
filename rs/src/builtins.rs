@@ -276,14 +276,14 @@ fn split_builtin(_context: &Context, args: &[Value]) -> Result<Value> {
 
     match v {
         Value::String(s) => {
-            if s.is_empty() {
-                return Ok(Value::Array(vec![Value::String("".to_string())]));
+            let strings = if sep.is_empty() {
+                // `str::split` would add an empty string at each end
+                s.chars().map(|c| Value::String(c.to_string())).collect()
+            } else {
+                s.split(&sep)
+                    .map(|v| Value::String(v.to_string()))
+                    .collect()
             };
-            let strings = s
-                .split(&sep)
-                .filter(|v| !v.is_empty())
-                .map(|v| Value::String(v.to_string()))
-                .collect();
             Ok(Value::Array(strings))
         }
         _ => Err(interpreter_error!(

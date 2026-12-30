@@ -1,0 +1,1 @@
+The Rust implementation of `split` keeps empty parts, like the others.
