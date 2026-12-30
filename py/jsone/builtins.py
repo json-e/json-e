@@ -91,8 +91,14 @@ def build():
 
     # ---
 
-    builtin("min", variadic=is_number, minArgs=1)(min)
-    builtin("max", variadic=is_number, minArgs=1)(max)
+    @builtin("min", variadic=is_number, minArgs=1)
+    def min_builtin(*args):
+        return min(args)
+
+    @builtin("max", variadic=is_number, minArgs=1)
+    def max_builtin(*args):
+        return max(args)
+
     builtin("sqrt", argument_tests=[is_number])(math.sqrt)
     builtin("abs", argument_tests=[is_number])(abs)
 
