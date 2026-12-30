@@ -5940,6 +5940,21 @@ template: {$eval: 'min == 13'}
 result: false
 ################################################################################
 ---
+title: 'booleans are not equal to numbers'
+context: {t: true, f: false}
+template:
+  - {$eval: 't == 1'}
+  - {$eval: '0 == f'}
+  - {$eval: 't != 1'}
+  - {$eval: '[t] == [1]'}
+  - {$eval: '{a: f} == {a: 0}'}
+  - {$eval: 't in [0, 1]'}
+  - {$eval: 't == true'}
+  - {$eval: '[{a: t}] == [{a: true}]'}
+  - {$eval: 'f in [1, false]'}
+result: [false, false, true, false, false, false, true, true, true]
+################################################################################
+---
 section: expression language - compound literals
 ---
 title: 'parse list (1)'
