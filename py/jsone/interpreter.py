@@ -91,9 +91,9 @@ class Interpreter:
             test_comparison_operands("<=", left, right)
             return left <= right
         elif node.token.kind == "!=":
-            return left != right
+            return not is_equal(left, right)
         elif node.token.kind == "==":
-            return left == right
+            return is_equal(left, right)
         elif node.token.kind == "**":
             test_math_operands("**", left, right)
             return right**left
@@ -108,6 +108,8 @@ class Interpreter:
                 raise infixExpectationError(
                     "in", "Array, string, or object on right side"
                 )
+            else:
+                return any(is_equal(left, item) for item in right)
             try:
                 return left in right
             except TypeError:
@@ -220,6 +222,19 @@ def test_comparison_operands(op, left, right):
     ):
         raise infixExpectationError(op, "numbers/strings")
     return
+
+
+def is_equal(left, right):
+    # Python considers True == 1 and False == 0
+    if isinstance(left, bool) or isinstance(right, bool):
+        return left is right
+    if isinstance(left, list) and isinstance(right, list):
+        return len(left) == len(right) and all(map(is_equal, left, right))
+    if isinstance(left, dict) and isinstance(right, dict):
+        return left.keys() == right.keys() and all(
+            is_equal(value, right[key]) for key, value in left.items()
+        )
+    return left == right
 
 
 def is_number(v):
